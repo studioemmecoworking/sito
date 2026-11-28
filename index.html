@@ -137,7 +137,10 @@ header{position:sticky;top:0;z-index:10;background:rgba(251,253,251,.94);backdro
 .box{background:var(--menta-chiaro);border-radius:32px;padding:64px 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
 .box p{font-size:18px;color:var(--muto);max-width:580px}
 .box .recapiti{font-size:15px;font-weight:600;color:var(--verde-scuro)}
-.box .prezzo{font-size:14px;color:var(--muto)}
+.box .prezzo-card{background:#fff;border-radius:20px;padding:18px 32px;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:100%}
+.prezzo-card .p-label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
+.prezzo-card .p-cifra{font-size:34px;font-weight:700;line-height:1.15;color:var(--verde-scuro)}
+.prezzo-card .p-nota{font-size:15px;color:var(--muto);max-width:420px}
 footer{border-top:1px solid #E1ECE6;padding:28px 0;font-size:14px;color:var(--muto)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
 footer img{height:36px;width:auto}
@@ -333,7 +336,11 @@ footer a{color:var(--muto)}
     <a class="btn btn-vuoto" href="mailto:studioemme.coworking@gmail.com?subject=Visita%20a%20Studio%20Emme">Scrivici una email</a>
    </div>
    <span class="recapiti">WhatsApp 346 537 3549 · studioemme.coworking@gmail.com</span>
-   <span class="prezzo">Affitto a partire da 180 € al mese, per una giornata o due mezze giornate a settimana.</span>
+   <div class="prezzo-card">
+    <span class="p-label">Affitto</span>
+    <span class="p-cifra">a partire da 180 € al mese</span>
+    <span class="p-nota">Per una giornata o due mezze giornate a settimana, tutto incluso. Contratti semestrali.</span>
+   </div>
   </div>
  </div>
 </section>
