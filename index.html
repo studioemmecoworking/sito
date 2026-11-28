@@ -24,9 +24,10 @@
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/studioemmecoworking/studioemme-social@457b2babafdf626fabe7280bd834b330d2bc434b/reel/public/brands/studio-emme/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/studioemmecoworking/studioemme-social@457b2babafdf626fabe7280bd834b330d2bc434b/reel/public/brands/studio-emme/fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/studioemmecoworking/studioemme-social@457b2babafdf626fabe7280bd834b330d2bc434b/reel/public/brands/studio-emme/fonts/inter-latin-700-normal.woff2) format("woff2")}
-:root{--verde:#2E6B55;--verde-scuro:#1F4D3D;--menta:#5FB592;--menta-chiaro:#EAF5EF;--fondo:#FBFDFB;--grigio:#F4F8F5;--testo:#14201B;--muto:#41544B;--bordo:#B9DCCB}
+:root{--verde:#2E6B55;--verde-scuro:#1F4D3D;--menta:#3F9873;--menta-chiaro:#EAF5EF;--fondo:#FBFDFB;--grigio:#F4F8F5;--testo:#14201B;--muto:#41544B;--bordo:#B9DCCB}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+section{scroll-margin-top:84px}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--testo);background:var(--fondo);line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:var(--verde)}
@@ -304,8 +305,8 @@ footer a{color:var(--muto)}
 <footer>
  <div class="wrap">
   <img src="https://cdn.jsdelivr.net/gh/studioemmecoworking/studioemme-social@457b2babafdf626fabe7280bd834b330d2bc434b/reel/public/brands/studio-emme/logo_verde_pulito.png" alt="Studio Emme" width="57" height="36">
-  <span>Studio Emme · Via Cardinal Ferrari 168, Cavaria (VA)</span>
-  <span><a href="https://www.instagram.com/studio_emme_coworking/" target="_blank" rel="noopener">Instagram</a> · Questo sito non usa cookie.</span>
+  <span>Studio Emme · Via Cardinal Ferrari 168, Cavaria (VA) · P. IVA 03692310125</span>
+  <span><a href="https://www.instagram.com/studio_emme_coworking/" target="_blank" rel="noopener">Instagram</a> · <a href="privacy.html">Privacy</a> · Questo sito non usa cookie.</span>
  </div>
 </footer>
 </body>
