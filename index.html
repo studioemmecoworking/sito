@@ -12,6 +12,9 @@
 <meta property="og:url" content="https://studioemmecoworking.it/">
 <meta property="og:image" content="https://res.cloudinary.com/davwtxfu/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1795688841/ambienti_stanza-lettino_05.jpg">
 <meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Studio Emme | Coworking per professionisti della salute">
+<meta name="twitter:image" content="https://res.cloudinary.com/davwtxfu/image/upload/c_fill,w_1200,h_630,f_jpg,q_auto/v1795688841/ambienti_stanza-lettino_05.jpg">
 <meta name="theme-color" content="#2E6B55">
 <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/studioemmecoworking/studioemme-social@457b2babafdf626fabe7280bd834b330d2bc434b/reel/public/brands/studio-emme/logo_verde_pulito.png">
 <link rel="preconnect" href="https://res.cloudinary.com">
@@ -46,6 +49,8 @@ p{margin:0}
 section{padding:88px 0}
 /* header */
 header{position:sticky;top:0;z-index:10;background:rgba(251,253,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid #E1ECE6}
+.skip{position:absolute;left:-9999px;top:8px;background:#2E6B55;color:#fff;padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
 .nav img{height:48px;width:auto}
 .nav ul{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
@@ -149,11 +154,12 @@ footer a{color:var(--muto)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Vai al contenuto</a>
 
 <header>
  <div class="wrap nav">
   <a href="#"><img src="https://cdn.jsdelivr.net/gh/studioemmecoworking/studioemme-social@457b2babafdf626fabe7280bd834b330d2bc434b/reel/public/brands/studio-emme/logo_verde_pulito.png" alt="Studio Emme" width="76" height="48"></a>
-  <ul>
+  <ul aria-label="Menu principale">
    <li><a href="#studi">Gli studi</a></li>
    <li><a href="#incluso">Cosa trovi</a></li>
    <li><a href="#chi">Chi lavora qui</a></li>
@@ -163,7 +169,7 @@ footer a{color:var(--muto)}
  </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
  <div class="wrap">
   <div class="hero-testo">
