@@ -88,8 +88,21 @@ header{position:sticky;top:0;z-index:10;background:rgba(251,253,251,.94);backdro
 .intro p{font-size:17px;color:var(--muto)}
 .carte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .carta{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 28px rgba(20,32,27,.07)}
-.carta img{width:100%;height:300px;object-fit:cover}
-.carta div{padding:28px;display:flex;flex-direction:column;gap:12px}
+.carta>img{width:100%;height:300px;object-fit:cover}
+.carta .testo{padding:28px;display:flex;flex-direction:column;gap:12px}
+.gal{position:relative}
+.gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.gal-track::-webkit-scrollbar{display:none}
+.gal-track img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:center}
+.gal-track:focus-visible{outline:3px solid var(--menta);outline-offset:-3px}
+.gal-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:2px;pointer-events:none}
+.gal-dots button{pointer-events:auto;width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.gal-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.65);box-shadow:0 0 0 1px rgba(20,32,27,.25);transition:background .2s,transform .2s}
+.gal-dots button[aria-current=true]::before{background:#fff;transform:scale(1.25)}
+.gal-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--verde);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(20,32,27,.2);display:none;place-items:center;padding:0}
+.gal-btn.prev{left:12px}.gal-btn.next{right:12px}
+.gal-btn:disabled{opacity:.35;cursor:default}
+@media (hover:hover) and (pointer:fine){.gal-btn{display:grid}}
 .carta h3{font-size:32px}
 .carta p{color:var(--muto)}
 .carta ul{margin:0;padding-left:20px;line-height:1.9}
@@ -145,7 +158,7 @@ footer a{color:var(--muto)}
  .fatti .wrap,.servizi{grid-template-columns:minmax(0,1fr)}
  .griglia-foto img{height:180px}
  .griglia-foto .larga{height:210px}
- .carta img{height:230px}
+ .carta>img{height:230px}
  .box{padding:48px 22px}
  .persona .foto{width:120px;height:120px}
  .persona a{font-size:12px}
@@ -222,16 +235,34 @@ footer a{color:var(--muto)}
   </div>
   <div class="carte">
    <article class="carta">
-    <img src="https://res.cloudinary.com/davwtxfu/image/upload/f_auto,q_auto,c_limit,w_1200/v1795688836/ambienti_panoramica_01.jpg" alt="Studio 1" loading="lazy" width="1200" height="600">
-    <div>
+    <div class="gal" data-gal>
+     <div class="gal-track" tabindex="0" role="group" aria-roledescription="carosello" aria-label="Foto di Studio 1: scorri per vederle tutte">
+      <img src="https://res.cloudinary.com/davwtxfu/image/upload/f_auto,q_auto,c_limit,w_1200/v1795688835/ambienti_panoramica_05.jpg" alt="Studio 1: scrivania, lettino professionale, lavabo e libreria" loading="lazy" width="1200" height="800">
+      <img src="https://res.cloudinary.com/davwtxfu/image/upload/f_auto,q_auto,c_limit,w_1200/v1795688836/ambienti_panoramica_01.jpg" alt="Studio 1: finestra con il logo, scrivania e lettino" loading="lazy" width="1200" height="800">
+      <img src="foto/studio1-dettaglio.jpg" alt="Studio 1: dettaglio con pianta e finestra" loading="lazy" width="1200" height="800">
+     </div>
+     <button class="gal-btn prev" type="button" aria-label="Foto precedente">&#8249;</button>
+     <button class="gal-btn next" type="button" aria-label="Foto successiva">&#8250;</button>
+     <div class="gal-dots"></div>
+    </div>
+    <div class="testo">
      <h3>Studio 1</h3>
      <p>Raccolto e accogliente, ideale per consulenze e lavoro sul lettino.</p>
      <ul><li>Lettino professionale</li><li>Lavabo in stanza</li><li>Una finestra, arredato e climatizzato</li></ul>
     </div>
    </article>
    <article class="carta">
-    <img src="https://res.cloudinary.com/davwtxfu/image/upload/f_auto,q_auto,c_limit,w_1200/v1795688841/ambienti_stanza-lettino_07.jpg" alt="Studio 3 con lettino elettrico" loading="lazy" width="1200" height="600" style="object-position:center 60%">
-    <div>
+    <div class="gal" data-gal>
+     <div class="gal-track" tabindex="0" role="group" aria-roledescription="carosello" aria-label="Foto di Studio 3: scorri per vederle tutte">
+      <img src="https://res.cloudinary.com/davwtxfu/image/upload/f_auto,q_auto,c_limit,w_1200/v1795688841/ambienti_stanza-lettino_05.jpg" alt="Studio 3: scrivania, lettino elettrico e due finestroni" loading="lazy" width="1200" height="800">
+      <img src="https://res.cloudinary.com/davwtxfu/image/upload/f_auto,q_auto,c_limit,w_1200/v1795688842/ambienti_stanza-scrivania_01.jpg" alt="Studio 3: scrivania con poltroncine e lavabo" loading="lazy" width="1200" height="800">
+      <img src="foto/studio3-lettino.jpg" alt="Studio 3: lettino elettrico davanti ai finestroni" loading="lazy" width="1200" height="800">
+     </div>
+     <button class="gal-btn prev" type="button" aria-label="Foto precedente">&#8249;</button>
+     <button class="gal-btn next" type="button" aria-label="Foto successiva">&#8250;</button>
+     <div class="gal-dots"></div>
+    </div>
+    <div class="testo">
      <h3>Studio 3</h3>
      <p>La stanza più grande, piena di luce grazie a due finestroni.</p>
      <ul><li>Lettino elettrico professionale</li><li>Due finestroni</li><li>Arredato e climatizzato</li></ul>
@@ -315,5 +346,23 @@ footer a{color:var(--muto)}
   <span><a href="https://www.instagram.com/studio_emme_coworking/" target="_blank" rel="noopener">Instagram</a> · <a href="privacy.html">Privacy</a> · Questo sito non usa cookie.</span>
  </div>
 </footer>
+<script>
+document.querySelectorAll('[data-gal]').forEach(function(g){
+ var t=g.querySelector('.gal-track'),im=t.querySelectorAll('img'),d=g.querySelector('.gal-dots'),
+     p=g.querySelector('.prev'),n=g.querySelector('.next'),
+     rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function vai(i){t.scrollTo({left:im[i].offsetLeft-t.offsetLeft,behavior:rm?'auto':'smooth'})}
+ im.forEach(function(_,i){var b=document.createElement('button');b.type='button';
+  b.setAttribute('aria-label','Foto '+(i+1)+' di '+im.length);b.onclick=function(){vai(i)};d.appendChild(b)});
+ function agg(){var i=Math.round(t.scrollLeft/t.clientWidth);
+  d.querySelectorAll('button').forEach(function(b,k){b.setAttribute('aria-current',k===i)});
+  p.disabled=i===0;n.disabled=i===im.length-1;g.dataset.i=i}
+ p.onclick=function(){vai(Math.max(0,+g.dataset.i-1))};
+ n.onclick=function(){vai(Math.min(im.length-1,+g.dataset.i+1))};
+ t.addEventListener('scroll',function(){window.requestAnimationFrame(agg)},{passive:true});
+ t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();n.click()}if(e.key==='ArrowLeft'){e.preventDefault();p.click()}});
+ agg();
+});
+</script>
 </body>
 </html>
